@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CapMinds Calendar</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<aside class="sidebar">
+  <button id="calendarViewBtn" class="sidebar-btn active">📅</button>
+  <button id="dashboardViewBtn" class="sidebar-btn">📊</button>
+</aside>
+
+<header class="top-bar">
+  <div class="logo">
+    <span class="logo-icon">▶</span>
+    <span class="logo-text">CAPMINDS</span>
+  </div>
+
+  <div class="header-actions">
+    <button id="openModalBtn" class="primary-btn">+ Book Appointment</button>
+  </div>
+</header>
+
+<!-- CALENDAR VIEW -->
+<main class="calendar-wrapper view" id="calendarView">
+
+  <div class="calendar-header">
+    <button id="prevMonth">‹</button>
+    <h3 id="currentMonth"></h3>
+    <button id="nextMonth">›</button>
+  </div>
+
+  <div class="calendar">
+    <div class="day-header">SUN</div>
+    <div class="day-header">MON</div>
+    <div class="day-header">TUE</div>
+    <div class="day-header">WED</div>
+    <div class="day-header">THU</div>
+    <div class="day-header">FRI</div>
+    <div class="day-header">SAT</div>
+
+    <div id="calendarDays"></div>
+  </div>
+</main>
+
+<!-- DASHBOARD VIEW -->
+<main class="dashboard-wrapper view hidden" id="dashboardView">
+  <table>
+    <thead>
+      <tr>
+        <th>Patient</th>
+		<th>Doctor</th>
+		<th>Hospital</th>
+		<th>Speciality</th>
+		<th>Date</th>
+		<th>Time</th>
+		<th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="dashboardTable"></tbody>
+  </table>
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="appointmentModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Appointment</h3>
+      <span id="closeModal">×</span>
+    </div>
+
+  <div class="modal-body">
+	<input id="patientName" placeholder="Patient Name" />
+	<input id="doctorName" placeholder="Doctor Name" />
+	<input id="hospitalName" placeholder="Hospital Name" />
+	<input id="speciality" placeholder="Speciality" />
+	<input id="appointmentDate" type="date" />
+	<input id="appointmentTime" type="time" />
+ </div>
+
+
+    <div class="modal-footer">
+      <button id="saveBtn" class="primary-btn">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="detailsModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Appointment Details</h3>
+      <span id="closeDetails">×</span>
+    </div>
+
+    <div class="modal-body">
+      <p><strong>Patient:</strong> <span id="dPatient"></span></p>
+      <p><strong>Doctor:</strong> <span id="dDoctor"></span></p>
+      <p><strong>Hospital:</strong> <span id="dHospital"></span></p>
+      <p><strong>Speciality:</strong> <span id="dSpeciality"></span></p>
+      <p><strong>Date:</strong> <span id="dDate"></span></p>
+      <p><strong>Time:</strong> <span id="dTime"></span></p>
+    </div>
+
+    <div class="modal-footer">
+      <button id="closeDetailsBtn" class="primary-btn">Close</button>
+    </div>
+  </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
